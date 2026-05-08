@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CrisisIQ - Global Threat Intelligence System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="crt-overlay"></div>
+    <div class="grid-background"></div>
+    <div class="particles"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="tactical-header">
+            <div class="header-left">
+                <div class="pulse-dot"></div>
+                <span class="live-status">LIVE SYSTEM</span>
+            </div>
+            <div class="header-center">
+                <h1 class="glow-text">CRISIS IQ</h1>
+                <div class="subtitle">GLOBAL THREAT INTELLIGENCE SYSTEM</div>
+            </div>
+            <div class="header-right">
+                <div id="live-clock" class="mono-data">00:00:00:000</div>
+            </div>
+        </header>
+
+        <!-- Ticker -->
+        <div class="ticker-wrap">
+            <div class="ticker">
+                <div class="ticker-item">ALERT: SEISMIC ACTIVITY DETECTED IN PACIFIC RIM SECTOR</div>
+                <div class="ticker-item">WARNING: CATEGORY 5 HURRICANE APPROACHING GULF COAST</div>
+                <div class="ticker-item">INFO: GLOBAL SATELLITE NETWORK OPERATIONAL</div>
+                <div class="ticker-item">ALERT: UNAUTHORIZED BORDER INCURSION SECTOR 7G</div>
+                <div class="ticker-item">WARNING: CYBER ATTACK DETECTED ON CRITICAL INFRASTRUCTURE</div>
+            </div>
+        </div>
+
+        <main class="dashboard-grid">
+            <!-- Left Column: Assessment Tool & Global Threat Board -->
+            <div class="col-left">
+                <!-- Threat Board -->
+                <section class="panel threat-board">
+                    <div class="panel-header">
+                        <h2>GLOBAL THREAT BOARD<span class="cursor">_</span></h2>
+                    </div>
+                    
+                    <div class="threat-meter-container">
+                        <div class="meter-label">GLOBAL THREAT INDEX</div>
+                        <div class="meter-bar">
+                            <div class="meter-fill" id="global-meter" style="width: 78%;"></div>
+                        </div>
+                        <div class="meter-value mono-data">78.0</div>
+                    </div>
+
+                    <div class="active-crises-grid" id="crises-container">
+                        <!-- Populated by JS -->
+                    </div>
+                </section>
+
+                <!-- Assessment Tool -->
+                <section class="panel assessment-tool">
+                    <div class="panel-header">
+                        <h2><span class="crosshair-icon">⌖</span> INITIATE THREAT ASSESSMENT</h2>
+                    </div>
+                    
+                    <form id="assessment-form" class="tactical-form">
+                        <div class="input-group">
+                            <label for="location">TARGET LOCATION // COORDS</label>
+                            <input type="text" id="location" class="terminal-input" placeholder="> ENTER LOCATION..." required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="crisis-type">THREAT VECTOR // TYPE</label>
+                            <select id="crisis-type" class="terminal-select" required>
+                                <option value="" disabled selected>> SELECT THREAT VECTOR...</option>
+                                <option value="Earthquake">● SEISMIC ANOMALY (EARTHQUAKE)</option>
+                                <option value="Hurricane">● CYCLONIC EVENT (HURRICANE/TYPHOON)</option>
+                                <option value="Wildfire">● THERMAL EVENT (WILDFIRE)</option>
+                                <option value="Flood">● HYDROLOGICAL EVENT (FLOOD)</option>
+                                <option value="Cyber Attack">● DIGITAL INCURSION (CYBER ATTACK)</option>
+                                <option value="Biological">● BIOLOGICAL HAZARD</option>
+                                <option value="Civil Unrest">● SOCIETAL INSTABILITY (UNREST)</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn-execute">
+                            <span class="btn-text">[ EXECUTE ANALYSIS ]</span>
+                            <div class="btn-sweep"></div>
+                        </button>
+                    </form>
+
+                    <div id="loading-state" class="loading-state hidden">
+                        <div class="reticle">
+                            <div class="reticle-ring"></div>
+                            <div class="reticle-cross"></div>
+                        </div>
+                        <div class="loading-text blinking">ANALYZING THREAT VECTORS...</div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Column: Results Dashboard -->
+            <div class="col-right hidden" id="results-dashboard">
+                
+                <div class="results-header">
+                    <h2><span class="red-text">CLASSIFIED</span> // INTELLIGENCE REPORT</h2>
+                    <div class="report-id mono-data" id="report-id">ID: 0000-0000</div>
+                </div>
+
+                <div class="results-grid">
+                    <!-- Risk Level Card -->
+                    <div class="result-card risk-card">
+                        <div class="card-brackets"></div>
+                        <h3 class="card-title">RISK ASSESSMENT</h3>
+                        <div class="risk-circle-container">
+                            <div class="risk-ring outer-ring"></div>
+                            <div class="risk-ring inner-ring"></div>
+                            <div class="risk-score mono-data" id="result-score">0</div>
+                        </div>
+                        <div class="risk-level-text" id="result-level">ANALYZING</div>
+                    </div>
+
+                    <!-- AI Insight Card -->
+                    <div class="result-card insight-card">
+                        <div class="card-brackets"></div>
+                        <div class="stamp">TOP SECRET</div>
+                        <h3 class="card-title">TACTICAL INSIGHT</h3>
+                        <div class="typewriter-container mono-data" id="result-insight">
+                            // WAITING FOR DATA...
+                        </div>
+                    </div>
+
+                    <!-- Timeline Card -->
+                    <div class="result-card timeline-card full-width">
+                        <div class="card-brackets"></div>
+                        <h3 class="card-title">PROJECTED TIMELINE (24-48H)</h3>
+                        <div class="timeline-visual">
+                            <div class="timeline-line"></div>
+                            <div class="timeline-dot moving"></div>
+                        </div>
+                        <div class="timeline-text mono-data" id="result-timeline">...</div>
+                    </div>
+
+                    <!-- Actions & Tips -->
+                    <div class="result-card list-card">
+                        <div class="card-brackets"></div>
+                        <div class="scan-line"></div>
+                        <h3 class="card-title">IMMEDIATE ACTIONS</h3>
+                        <ul class="tactical-list" id="result-actions"></ul>
+                    </div>
+
+                    <div class="result-card list-card">
+                        <div class="card-brackets"></div>
+                        <div class="scan-line"></div>
+                        <h3 class="card-title">SURVIVAL CHECKLIST</h3>
+                        <ul class="tactical-list" id="result-checklist"></ul>
+                    </div>
+
+                    <!-- Zones -->
+                    <div class="result-card zones-card full-width">
+                        <div class="card-brackets"></div>
+                        <div class="zones-split">
+                            <div class="zone-col safe-zones">
+                                <h3 class="card-title green-text">⛨ SECURE ZONES</h3>
+                                <ul class="tactical-list" id="result-safe-zones"></ul>
+                            </div>
+                            <div class="zone-col avoid-zones">
+                                <h3 class="card-title red-text">✖ HAZARD ZONES</h3>
+                                <ul class="tactical-list" id="result-avoid-zones"></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contacts Table -->
+                    <div class="result-card contacts-card full-width">
+                        <div class="card-brackets"></div>
+                        <h3 class="card-title">EMERGENCY COMM CHANNELS</h3>
+                        <table class="tactical-table">
+                            <thead>
+                                <tr>
+                                    <th>UNIT / AGENCY</th>
+                                    <th>FREQUENCY / COMM</th>
+                                    <th>STATUS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="result-contacts">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="tactical-footer">
+            <div class="footer-left">
+                POWERED BY GOOGLE GEMINI AI + CLOUD RUN
+            </div>
+            <div class="footer-right system-status">
+                <span class="status-dot"></span>
+                <span class="status-dot"></span>
+                <span class="status-dot"></span>
+                ALL SYSTEMS OPERATIONAL
+            </div>
+        </footer>
+    </div>
+
+    <script src="/static/js/script.js"></script>
+</body>
+</html>
